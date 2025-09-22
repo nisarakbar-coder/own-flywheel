@@ -8,7 +8,7 @@ interface Dimensions {
   centerY: number;
 }
 
-export function useMeasure(containerRef: React.RefObject<HTMLDivElement>): Dimensions {
+export function useMeasure(containerRef: React.RefObject<HTMLDivElement | null>): Dimensions {
   const [dimensions, setDimensions] = useState<Dimensions>({
     width: 1200,
     height: 800,

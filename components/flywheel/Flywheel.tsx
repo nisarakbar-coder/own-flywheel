@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
-import { motion, useAnimation, useMotionValue, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { LABELS, ARROW_LABELS, COLORS, type LabelCfg, type ArrowLabel } from './labels';
 import { useMeasure, angleToCoordinates } from './useMeasure';
 
@@ -36,7 +36,7 @@ interface FlywheelProps {
 
 export default function Flywheel({ className = '' }: FlywheelProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { width, height, radius, centerX, centerY } = useMeasure(containerRef as React.RefObject<HTMLDivElement>);
+  const { width, height, radius, centerX, centerY } = useMeasure(containerRef);
   const [isPaused, setIsPaused] = useState(false);
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const [isMounted, setIsMounted] = useState(false);
@@ -56,15 +56,8 @@ export default function Flywheel({ className = '' }: FlywheelProps) {
     const angle = value * 2 * Math.PI;
     return centerY + radius * Math.sin(angle - Math.PI / 2);
   });
-  const controls = useAnimation();
-
   // Create the main circle path
   const circlePath = `M ${centerX + radius} ${centerY} A ${radius} ${radius} 0 1 1 ${centerX - radius} ${centerY} A ${radius} ${radius} 0 1 1 ${centerX + radius} ${centerY}`;
-  
-  // Create the dashed return arc (210° to 260°)
-  const returnArcStart = angleToCoordinates(210, centerX, centerY, radius);
-  const returnArcEnd = angleToCoordinates(260, centerX, centerY, radius);
-  const returnArcPath = `M ${returnArcStart.x} ${returnArcStart.y} A ${radius} ${radius} 0 0 1 ${returnArcEnd.x} ${returnArcEnd.y}`;
 
   // Animation for the marker
   useEffect(() => {
