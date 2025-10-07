@@ -1,0 +1,33 @@
+:root{
+  --bg:#0b0f16; --panel:#111826; --ink:#e6edf7; --muted:#9fb0c7; --brand:#66d9ed; --accent:#7ef7c2; --warn:#ffd166; --danger:#ff6b6b; --ok:#a0e9a5;
+  --line:#1c2434; --glow: 0 8px 28px rgba(102,217,237,.15), inset 0 0 0 1px rgba(255,255,255,.04);
+}
+*{box-sizing:border-box}
+.wrap{max-width:1100px; margin:40px auto; padding:24px; color:var(--ink); background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00));}
+.header{display:flex; gap:16px; align-items:center; justify-content:space-between; margin-bottom:18px}
+h1{font-size:28px; font-weight:800; letter-spacing:.2px; margin:0}
+.sub{color:var(--muted); font-size:14px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00)); border:1px solid var(--line); border-radius:16px; box-shadow:var(--glow);}
+.legend{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; padding:16px}
+.pill{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; background:#0f1624; border:1px solid var(--line)}
+.dot{width:10px; height:10px; border-radius:50%}
+.dot.data{background:var(--brand)}
+.dot.sec{background:var(--accent)}
+.dot.alert{background:var(--warn)}
+.dot.cost{background:#c6a6ff}
+.svg-wrap{padding:24px; background: radial-gradient(1200px 600px at 70% -10%, #132033 0%, transparent 60%), linear-gradient(180deg, #0b0f16 0%, #0b0f16 100%);}
+svg{width:100%; height:auto;}
+.foot{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; padding:18px}
+.tile{padding:14px 16px; border-top:1px solid var(--line)}
+.tile h3{margin:0 0 6px; font-size:14px; font-weight:700; color:#dbe8ff}
+.tile p{margin:0; color:var(--muted); font-size:13px; line-height:1.5}
+.badge{font-size:12px; padding:4px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
+.hdr-right{display:flex; gap:8px; align-items:center}
+button{background:#10192a; border:1px solid var(--line); color:var(--ink); padding:8px 12px; border-radius:10px; cursor:pointer}
+button:hover{border-color:#21314d}
+@media (max-width:700px){ h1{font-size:22px} }
+
+html,body{height:100%}
+body{margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu; color:var(--ink); background:radial-gradient(1200px 600px at 70% -10%, #132033 0%, transparent 60%), linear-gradient(180deg, #0b0f16 0%, #0b0f16 100%);} 
+
+
